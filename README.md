@@ -13,7 +13,7 @@
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite)](https://vitejs.dev)
 [![Framer](https://img.shields.io/badge/Framer-compatible-0055FF?style=flat-square&logo=framer)](https://framer.com)
 
-[Live Demo →](https://your-framer-url.framer.app) &nbsp;·&nbsp; [Assignment Brief →](#)
+[Live Demo →](https://skillpath-vkgr.vercel.app/) &nbsp;·&nbsp; [Assignment Brief →](#)
 
 <br />
 
@@ -151,7 +151,6 @@ Claude (claude.ai) wrote first drafts of all four components. I rewrote:
 - The currency display on `CourseCard` (confirmed the paise/cents ÷ 100 math was correct)
 - The `CourseDetail` component (written from scratch — AI didn't generate the click-through)
 
-**Shared chat:** [link to actual Claude conversation]
 
 ---
 
