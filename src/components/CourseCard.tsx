@@ -13,25 +13,28 @@ export function formatCurrency(amount: number, currencyCode: 'INR' | 'USD'): str
   }).format(decimalAmount);
 }
 
-// TypeScript interface
 export interface CourseCardProps {
   title: string;
-  instructor: string;
+  instructor?: string;
+  description?: string;
   priceAmount: number;
   currency: 'INR' | 'USD';
   imageUrl?: string;
   accentColor?: string;
   borderRadius?: number;
+  refundable?: boolean;
 }
 
 export default function CourseCard({
   title = "Course Title",
-  instructor = "Instructor Name",
-  priceAmount = 499900,
+  instructor = "Skillpath Creator",
+  description = "Learn real-world skills with step-by-step execution.",
+  priceAmount = 199900,
   currency = 'INR',
   imageUrl,
   accentColor = '#0055FF',
   borderRadius = 12,
+  refundable = false,
 }: CourseCardProps) {
   const formattedPrice = formatCurrency(priceAmount, currency);
 
@@ -39,61 +42,68 @@ export default function CourseCard({
     <div
       style={{
         borderRadius: `${borderRadius}px`,
-        border: `2px solid ${accentColor}`,
-        padding: "16px",
-        fontFamily: "sans-serif",
-        maxWidth: "320px",
-        overflow: "hidden"
+        border: `1px solid #E5E7EB`,
+        padding: "20px",
+        fontFamily: "system-ui, -apple-system, sans-serif",
+        backgroundColor: "#FFFFFF",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.05)",
+        position: "relative",
       }}
     >
-      {imageUrl ? (
-        <img src={imageUrl} alt={title} style={{ width: "100%", height: "auto", borderRadius: `${borderRadius - 4}px` }} />
-      ) : (
-        <div style={{ width: "100%", height: "180px", backgroundColor: "#f0f0f0", borderRadius: `${borderRadius - 4}px` }} />
-      )}
-      <h3 style={{ margin: "12px 0 4px 0" }}>{title}</h3>
-      <p style={{ margin: "0 0 12px 0", color: "#666" }}>{instructor}</p>
-      <span style={{ fontWeight: "bold", color: accentColor }}>{formattedPrice}</span>
+      <div>
+        {imageUrl ? (
+          <img 
+            src={imageUrl} 
+            alt={title} 
+            style={{ width: "100%", height: "160px", objectFit: "cover", borderRadius: `${borderRadius - 4}px`, marginBottom: "16px" }} 
+          />
+        ) : (
+          <div style={{ width: "100%", height: "140px", backgroundColor: "#F3F4F6", borderRadius: `${borderRadius - 4}px`, marginBottom: "16px", display: "flex", alignItems: "center", justifyContent: "center", color: "#9CA3AF" }}>
+            Course Preview
+          </div>
+        )}
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "8px", marginBottom: "8px" }}>
+          <h3 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600, color: "#111827" }}>{title}</h3>
+          {refundable && (
+            <span style={{ fontSize: "0.75rem", padding: "2px 8px", backgroundColor: "#ECFDF5", color: "#059669", borderRadius: "9999px", fontWeight: 500, whiteSpace: "nowrap" }}>
+              Refundable
+            </span>
+          )}
+        </div>
+
+        <p style={{ margin: "0 0 8px 0", fontSize: "0.875rem", color: "#6B7280" }}>{instructor}</p>
+
+        {/* Description truncated to cleanly cut off at two lines */}
+        <p style={{ 
+          margin: "0 0 16px 0", 
+          fontSize: "0.875rem", 
+          color: "#4B5563", 
+          display: "-webkit-box",
+          WebkitLineClamp: 2,
+          WebkitBoxOrient: "vertical",
+          overflow: "hidden",
+          lineHeight: "1.4"
+        }}>
+          {description}
+        </p>
+      </div>
+
+      <div style={{ paddingTop: "12px", borderTop: "1px solid #F3F4F6", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <span style={{ fontSize: "1.125rem", fontWeight: 700, color: accentColor }}>{formattedPrice}</span>
+      </div>
     </div>
   );
 }
 
 addPropertyControls(CourseCard, {
-  title: { 
-    type: ControlType.String, 
-    title: "Title", 
-    defaultValue: "Advanced React Patterns" 
-  },
-  instructor: { 
-    type: ControlType.String, 
-    title: "Instructor", 
-    defaultValue: "Jane Doe" 
-  },
-  priceAmount: { 
-    type: ControlType.Number, 
-    title: "Price (Paise/Cents)", 
-    defaultValue: 499900 
-  },
-  currency: { 
-    type: ControlType.Enum, 
-    options: ["INR", "USD"], 
-    title: "Currency", 
-    defaultValue: "INR" 
-  },
-  imageUrl: { 
-    type: ControlType.Image, 
-    title: "Cover Image" 
-  },
-  accentColor: {
-    type: ControlType.Color,
-    title: 'Accent Color',
-    defaultValue: '#0055FF',
-  },
-  borderRadius: {
-    type: ControlType.Number,
-    title: 'Border Radius',
-    min: 0,
-    max: 32,
-    defaultValue: 12,
-  },
+  title: { type: ControlType.String, title: "Title", defaultValue: "Advanced React Patterns" },
+  description: { type: ControlType.String, title: "Description", defaultValue: "Master component architecture." },
+  priceAmount: { type: ControlType.Number, title: "Price", defaultValue: 199900 },
+  currency: { type: ControlType.Enum, options: ["INR", "USD"], title: "Currency", defaultValue: "INR" },
+  accentColor: { type: ControlType.Color, title: "Accent Color", defaultValue: "#0055FF" },
+  borderRadius: { type: ControlType.Number, title: "Border Radius", min: 0, max: 32, defaultValue: 12 },
 });
