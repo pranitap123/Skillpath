@@ -1,0 +1,12 @@
+# System Files
+.DS_Store
+Thumbs.db
+
+# Future build/dependency directories (placeholders for when we add NPM/build tools)
+# node_modules/
+# dist/
+# build/
+
+# Local env files
+.env
+.env.local
