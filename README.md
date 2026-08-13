@@ -10,14 +10,14 @@ Skillpath is a next-generation education platform and course catalog web applica
 * **Smooth Navigation**: Built-in smooth scrolling and intuitive back navigation.
 * **Fully Responsive**: Optimized layout for desktop, tablet, and mobile screens.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * **Frontend Library**: React 
 * **Language**: TypeScript
 * **Build Tool & Bundler**: Vite
 * **Styling**: Inline CSS with modern glassmorphism and flexbox/grid systems
 
-## 📦 Getting Started Locally
+##  Getting Started Locally
 
 Follow these steps to run the project locally on your machine:
 
@@ -38,5 +38,5 @@ npm run dev
 Open your browser and navigate to http://localhost:5173 to view the application live.
 
 
-📄 License
+### License
 This project is licensed under the ISC License.
